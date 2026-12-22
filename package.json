@@ -1,14 +1,15 @@
 {
   "name": "innovation-engine",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
+    "build:tag": "echo \"$npm_package_version+$(test -e .git && git describe --always --abbrev=10 --dirty --match '' 2>/dev/null || echo unknown)\"",
     "hash:card-sdk": "bun run packages/card-sdk/scripts/code-hash.ts",
-    "build": "bun run --cwd packages/engine build && bun run --cwd packages/card-sdk build && bun run --cwd packages/server build",
+    "build": "bun run --cwd packages/engine build && bun run --cwd packages/card-sdk build && bun run --cwd packages/server build && bun run --silent build:tag > packages/engine/dist/build-tag.txt",
     "typecheck": "bun x tsc --noEmit",
     "test": "bun test",
     "clean": "rm -rf packages/*/dist"

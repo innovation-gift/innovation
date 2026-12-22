@@ -120,3 +120,10 @@ const running = await startHttpServer({ port: 3000, dbPath: "./matches.sqlite", 
 - [Plugin Author Guide](docs/plugin-author-guide.md) — full manifest, visibility, interception, config, and `CardCtx` contract (verified by automated tests).
 - [Architecture Overview](docs/architecture/overview.md) — kernel execution model, conflict resolution, server persistence/SSE protocol, and sandbox boundary.
 - [QuickJS Sandbox Spike Report](docs/reports/phase5-quickjs-spike.md) — reproducible Go/No-Go benchmark (`scripts/spike-quickjs.ts`) explaining why the guest VM runtime is currently parked.
+
+## Build tag
+
+`bun run --silent build:tag` prints the checkout's version and short Git SHA. A root
+`bun run build` writes that value to `packages/engine/dist/build-tag.txt` for packaging.
+Tracked edits add `-dirty`. A build without Git uses `unknown` for the revision.
+The tag is separate from the deterministic ruleset and SDK hashes.
